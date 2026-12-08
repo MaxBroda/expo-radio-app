@@ -25,7 +25,7 @@ export function RatingProvider({
       createDemoRatingSubmission(feedbackHub, clock, {
         resetOnStart: true,
         subscribeOnCreate: false,
-        seed: (now) => ownDemoRatings(rotation, now),
+        seed: (now) => ownDemoRatings(rotation, schedule, now),
         listener: settings ? () => settings.get().listener : undefined,
       }),
     [clock, feedbackHub, settings],
