@@ -1,6 +1,7 @@
 import { demoDay } from '@/demo/demo-clock';
 import type { DemoFlags } from '@/demo/demo-settings';
 import type { NowPlaying } from '@/domain/now-playing';
+import type { Show, ShowId } from '@/domain/show';
 import type { PlayedTrack, Track } from '@/domain/track';
 import type { Playout } from '@/ports/playout';
 import { catalog, type CatalogTrack } from '@/seed/catalog';
@@ -60,6 +61,18 @@ export class StubPlayout implements Playout {
     return this.rotation
       .history(this.now(), limit)
       .map(({ track, startedAt }) => ({ track: toTrack(track), startedAt }));
+  }
+
+  /** Show id format `feierabend-2026-10-15` */
+  async getShow(id: ShowId): Promise<Show | undefined> {
+    await this.reach();
+    const slot = this.schedule.all.find((s) => id.startsWith(`${s.key}-`));
+    if (!slot) return undefined;
+    const [year, month, day] = id
+      .slice(slot.key.length + 1)
+      .split('-')
+      .map(Number);
+    return this.schedule.showAt(new Date(year, month - 1, day, 0, slot.start));
   }
 
   private reach() {

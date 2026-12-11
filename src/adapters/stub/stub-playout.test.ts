@@ -83,3 +83,10 @@ test('fails while offline', async () => {
   await expect(playout.getNowPlaying()).rejects.toBeInstanceOf(StationUnavailableError);
   await expect(playout.getHistory(20)).rejects.toBeInstanceOf(StationUnavailableError);
 });
+
+test('finds a show by its id', async () => {
+  const { playout } = setup();
+  const { show } = await playout.getNowPlaying();
+
+  expect(await playout.getShow(show.id)).toEqual(show);
+});

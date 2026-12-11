@@ -4,19 +4,26 @@ import type { RatingSubject } from '@/domain/rating';
 import { useStations } from '@/stations/stations-provider';
 
 export function useSubjectName(subject: RatingSubject) {
-  const { musicDatabase } = useStations();
-  const [trackName, setTrackName] = useState('');
+  const { musicDatabase, playout } = useStations();
+  const [name, setName] = useState('');
 
   useEffect(() => {
-    if (subject.kind !== 'track') return;
-    musicDatabase.lookup(subject.trackId).then(
-      (track) => {
-        if (track) setTrackName(`${track.title} — ${track.artist}`);
-      },
-      () => {},
-    );
-  }, [musicDatabase, subject]);
+    if (subject.kind === 'track') {
+      musicDatabase.lookup(subject.trackId).then(
+        (track) => {
+          if (track) setName(`${track.title} — ${track.artist}`);
+        },
+        () => {},
+      );
+    } else {
+      playout.getShow(subject.showId).then(
+        (show) => {
+          if (show) setName(show.hostName ? `${show.title} — ${show.hostName}` : show.title);
+        },
+        () => {},
+      );
+    }
+  }, [musicDatabase, playout, subject]);
 
-  // TO-DO: implement station system that offers show & moderator
-  return subject.kind === 'track' ? trackName : 'Sendung — Moderator';
+  return name;
 }
