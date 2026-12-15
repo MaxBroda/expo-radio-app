@@ -1,4 +1,5 @@
 import { AreaScreen } from '@/components/area-screen';
+import { useNowPlaying } from '@/components/now-playing/use-now-playing';
 import { NowPlayingBar } from '@/components/studio/now-playing-bar';
 import { OfflineBanner } from '@/components/studio/offline-banner';
 import { useWishes } from '@/components/studio/use-wishes';
@@ -10,6 +11,7 @@ import { useState } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 
 export default function WishesScreen() {
+  const { state, retry } = useNowPlaying();
   const { wishes, setStatus } = useWishes();
   const [sort, setSort] = useState<Sort>('votes');
 
@@ -23,8 +25,8 @@ export default function WishesScreen() {
 
   return (
     <AreaScreen area="studio">
-      <NowPlayingBar />
-      <OfflineBanner />
+      <NowPlayingBar state={state} />
+      <OfflineBanner state={state} onRetry={retry} />
       <WishSummary wishes={wishes} />
       <WishSort selected={sort} onSelect={setSort} />
       <FlatList
