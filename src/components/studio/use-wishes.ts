@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 
 import type { Wish, WishId, WishStatus } from '@/domain/wish';
 import { useStations } from '@/stations/stations-provider';
@@ -7,12 +8,14 @@ export function useWishes() {
   const { wishSystem, notifications } = useStations();
   const [wishes, setWishes] = useState<Wish[]>([]);
 
-  useEffect(() => {
-    wishSystem.list().then(
-      (list) => setWishes(list),
-      () => {},
-    );
-  }, [wishSystem]);
+  useFocusEffect(
+    useCallback(() => {
+      wishSystem.list().then(
+        (list) => setWishes(list),
+        () => {},
+      );
+    }, [wishSystem]),
+  );
 
   useEffect(() => {
     return notifications.subscribe((event) => {
