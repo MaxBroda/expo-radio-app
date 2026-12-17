@@ -1,19 +1,20 @@
 import { duration } from '@/components/now-playing/now-playing-format';
-import { useNowPlaying } from '@/components/now-playing/use-now-playing';
+import type { NowPlayingState } from '@/components/now-playing/use-now-playing';
 import { useTickingNow } from '@/components/now-playing/use-ticking-now';
 import { AppText, Card } from '@/components/ui';
 import { CoverPlaceholder } from '@/components/wish/cover-placeholder';
 import { clockTime } from '@/components/wish/wish-format';
 import { StyleSheet, View } from 'react-native';
 
-export function NowPlayingBar() {
-  const { state } = useNowPlaying();
+export function NowPlayingBar({ state }: { state: NowPlayingState }) {
   const now = useTickingNow();
 
   if (state.status !== 'live') {
     return (
       <Card>
-        <AppText tone="muted">Lädt …</AppText>
+        <AppText tone="muted">
+          {state.status === 'offline' ? 'Aktueller Titel nicht verfügbar' : 'Lädt …'}
+        </AppText>
       </Card>
     );
   }
