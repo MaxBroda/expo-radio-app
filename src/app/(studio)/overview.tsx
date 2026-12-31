@@ -10,6 +10,8 @@ import { MoodCard } from '@/components/studio/mood-card';
 import { KeyFigures } from '@/components/studio/key-figures';
 import { LatestRating } from '@/components/studio/latest-rating';
 import { TopWish } from '@/components/studio/top-wish';
+import { spacing } from '@/theme';
+import { ScrollView, StyleSheet } from 'react-native';
 
 export default function OverviewScreen() {
   const ratings = useRatings();
@@ -25,19 +27,25 @@ export default function OverviewScreen() {
 
       <OfflineBanner state={state} onRetry={retry} />
 
-      <MoodCard ratings={ratings} now={now} />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <MoodCard ratings={ratings} now={now} />
 
-      {offline ? (
-        <AppText tone="muted">
-          Aktionen an der Wunschliste sind gesperrt, solange der Stand nicht aktuell ist.
-        </AppText>
-      ) : (
-        <>
-          <KeyFigures ratings={ratings} wishes={wishes} now={now} />
-          <LatestRating ratings={ratings} now={now} />
-          <TopWish wishes={wishes} onSetStatus={setStatus} />
-        </>
-      )}
+        {offline ? (
+          <AppText tone="muted">
+            Aktionen an der Wunschliste sind gesperrt, solange der Stand nicht aktuell ist.
+          </AppText>
+        ) : (
+          <>
+            <KeyFigures ratings={ratings} wishes={wishes} now={now} />
+            <LatestRating ratings={ratings} now={now} />
+            <TopWish wishes={wishes} onSetStatus={setStatus} />
+          </>
+        )}
+      </ScrollView>
     </AreaScreen>
   );
 }
+
+const styles = StyleSheet.create({
+  content: { gap: spacing.lg },
+});
